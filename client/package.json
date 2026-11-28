@@ -1,0 +1,43 @@
+{
+  "name": "pawplan-client",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "overrides": {
+    "typescript": "^4.9.5"
+  },
+  "proxy": "http://localhost:8082",
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
+    "axios": "^1.21.1",
+    "bootstrap": "^4.6.2",
+    "react": "^18.2.0",
+    "react-bootstrap": "^1.6.8",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.30.6",
+    "react-scripts": "^5.0.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "services": [
+    { "name": "Bath & Brush", "category": "Grooming", "petType": "Dog", "description": "Warm bath, blow dry, brush out, ear cleaning and nail trim.", "price": 45, "durationMinutes": 60, "image": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600" },
+    { "name": "Full Groom", "category": "Grooming", "petType": "Dog", "description": "Everything in Bath & Brush plus a breed-style haircut.", "price": 75, "durationMinutes": 120, "image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600" },
+    { "name": "Cat Spa Groom", "category": "Grooming", "petType": "Cat", "description": "Gentle bath, de-shed treatment and nail trim in our quiet cat room.", "price": 65, "durationMinutes": 90, "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600" },
+    { "name": "Nail Trim", "category": "Grooming", "petType": "Dog & Cat", "description": "Quick nail trim and file. Walk-ins welcome.", "price": 15, "durationMinutes": 15, "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600" },
+    { "name": "Half-Day Daycare", "category": "Daycare", "petType": "Dog", "description": "Up to 5 hours of supervised play, rest and a snack.", "price": 25, "durationMinutes": 300, "image": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600" },
+    { "name": "Full-Day Daycare", "category": "Daycare", "petType": "Dog", "description": "A full day of group play, nap time and an end-of-day photo update.", "price": 40, "durationMinutes": 600, "image": "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600" }
+  ],
+  "locations": [
+    { "name": "Happy Tails Irvine", "address": "4521 Barranca Pkwy", "city": "Irvine, CA 92604", "phone": "(949) 555-0142", "hours": "Mon-Sat 7am-7pm, Sun 9am-5pm" },
+    { "name": "Happy Tails Costa Mesa", "address": "1880 Newport Blvd", "city": "Costa Mesa, CA 92627", "phone": "(949) 555-0187", "hours": "Mon-Sat 7am-7pm, Sun closed" }
+  ]
+}
