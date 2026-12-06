@@ -25,7 +25,7 @@ function Signup() {
     setError(null);
     const { confirm, ...details } = form;
     signup(details)
-      .then(() => navigate('/', { replace: true }))
+      .then(() => navigate('/pets', { replace: true }))
       .catch((err) => {
         setError(errorMessage(err));
         setSubmitting(false);

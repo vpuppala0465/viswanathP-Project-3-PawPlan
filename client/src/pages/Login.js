@@ -18,7 +18,7 @@ function Login() {
     setSubmitting(true);
     setError(null);
     login(email, password)
-      .then(() => navigate(location.state?.from || '/', { replace: true }))
+      .then(() => navigate(location.state?.from || '/pets', { replace: true }))
       .catch((err) => {
         setError(errorMessage(err));
         setSubmitting(false);

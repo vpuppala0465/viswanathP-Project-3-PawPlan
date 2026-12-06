@@ -6,6 +6,8 @@ import Services from './pages/Services';
 import Locations from './pages/Locations';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import MyPets from './pages/MyPets';
+import RequireAuth from './components/RequireAuth';
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -19,6 +21,7 @@ function App() {
           <Route path="/locations" element={<Locations />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/pets" element={<RequireAuth><MyPets /></RequireAuth>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

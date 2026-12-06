@@ -37,3 +37,38 @@ body {
 .auth-container {
   max-width: 440px;
 }
+
+.account-sidebar {
+  background: #fff;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.account-sidebar .list-group-item.active {
+  background: #343a40;
+  border-color: #343a40;
+}
+
+.pet-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.pet-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+  color: #adb5bd;
+}
+
+.pet-details dt {
+  width: 8rem;
+}
+
+.empty-pets {
+  background: #fff;
+  border: 2px dashed #dee2e6;
+  border-radius: 0.5rem;
+}

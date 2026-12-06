@@ -26,12 +26,15 @@ function AppNavbar() {
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
             <Nav.Link as={NavLink} to="/services">Services</Nav.Link>
             <Nav.Link as={NavLink} to="/locations">Locations</Nav.Link>
+            {user && <Nav.Link as={NavLink} to="/pets">My Pets</Nav.Link>}
             {user ? (
               <NavDropdown
                 alignRight
                 id="account-menu"
                 title={<><FontAwesomeIcon icon={faUserCircle} className="mr-1" />{user.name.split(' ')[0]}</>}
               >
+                <NavDropdown.Item as={Link} to="/pets">My pets</NavDropdown.Item>
+                <NavDropdown.Divider />
                 <NavDropdown.Item onClick={handleLogout}>Log out</NavDropdown.Item>
               </NavDropdown>
             ) : (

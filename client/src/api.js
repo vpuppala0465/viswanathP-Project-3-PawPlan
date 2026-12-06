@@ -26,3 +26,17 @@ export const login = (email, password) =>
   api.post('/auth/login', { email, password }).then((res) => res.data);
 
 export const getMe = () => api.get('/auth/me').then((res) => res.data.user);
+
+export const getPets = () => api.get('/pets').then((res) => res.data);
+
+export const createPet = (pet) => api.post('/pets', pet).then((res) => res.data);
+
+export const updatePet = (id, pet) => api.put(`/pets/${id}`, pet).then((res) => res.data);
+
+export const deletePet = (id) => api.delete(`/pets/${id}`).then((res) => res.data);
+
+export const addVaccine = (petId, vaccine) =>
+  api.post(`/pets/${petId}/vaccines`, vaccine).then((res) => res.data);
+
+export const removeVaccine = (petId, vaccineId) =>
+  api.delete(`/pets/${petId}/vaccines/${vaccineId}`).then((res) => res.data);
