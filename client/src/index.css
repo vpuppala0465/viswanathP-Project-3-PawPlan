@@ -33,3 +33,7 @@ body {
 .site-footer a {
   color: #fff;
 }
+
+.auth-container {
+  max-width: 440px;
+}

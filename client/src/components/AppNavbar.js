@@ -1,9 +1,18 @@
-import { Navbar, Nav, Container } from 'react-bootstrap';
-import { NavLink, Link } from 'react-router-dom';
+import { Navbar, Nav, NavDropdown, Container, Button } from 'react-bootstrap';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPaw } from '@fortawesome/free-solid-svg-icons';
+import { faPaw, faUserCircle } from '@fortawesome/free-solid-svg-icons';
+import { useAuth } from './AuthContext';
 
 function AppNavbar() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
   return (
     <Navbar bg="dark" variant="dark" expand="md" sticky="top">
       <Container>
@@ -13,10 +22,24 @@ function AppNavbar() {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" />
         <Navbar.Collapse id="main-nav">
-          <Nav className="ml-auto">
+          <Nav className="ml-auto align-items-md-center">
             <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
             <Nav.Link as={NavLink} to="/services">Services</Nav.Link>
             <Nav.Link as={NavLink} to="/locations">Locations</Nav.Link>
+            {user ? (
+              <NavDropdown
+                alignRight
+                id="account-menu"
+                title={<><FontAwesomeIcon icon={faUserCircle} className="mr-1" />{user.name.split(' ')[0]}</>}
+              >
+                <NavDropdown.Item onClick={handleLogout}>Log out</NavDropdown.Item>
+              </NavDropdown>
+            ) : (
+              <>
+                <Nav.Link as={NavLink} to="/login">Log in</Nav.Link>
+                <Button as={Link} to="/signup" variant="info" size="sm" className="ml-md-2">Sign up</Button>
+              </>
+            )}
           </Nav>
         </Navbar.Collapse>
       </Container>

@@ -1,8 +1,28 @@
 import axios from 'axios';
 
+export const TOKEN_KEY = 'pawplan_token';
+
 const api = axios.create({ baseURL: '/api' });
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export const errorMessage = (err) =>
+  err.response?.data?.message || 'Something went wrong. Please try again.';
 
 export const getServices = (category) =>
   api.get('/services', { params: category ? { category } : {} }).then((res) => res.data);
 
 export const getLocations = () => api.get('/locations').then((res) => res.data);
+
+export const register = (details) => api.post('/auth/register', details).then((res) => res.data);
+
+export const login = (email, password) =>
+  api.post('/auth/login', { email, password }).then((res) => res.data);
+
+export const getMe = () => api.get('/auth/me').then((res) => res.data.user);

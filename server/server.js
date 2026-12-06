@@ -7,6 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use('/api/auth', require('./app/routes/auth.router.js'));
 app.use('/api/services', require('./app/routes/service.router.js'));
 app.use('/api/locations', require('./app/routes/location.router.js'));
 
