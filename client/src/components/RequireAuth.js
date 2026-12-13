@@ -10,7 +10,7 @@ function RequireAuth({ children }) {
     return <div className="text-center py-5"><Spinner animation="border" /></div>;
   }
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
   return children;
 }

@@ -21,7 +21,8 @@ function Home() {
         <Container>
           <h1 className="display-4">Pampered pets, zero phone tag</h1>
           <p className="lead mb-4">Book grooming and daycare at Happy Tails Pet Spa online, any time of day.</p>
-          <Button as={Link} to="/services" variant="info" size="lg">View services</Button>
+          <Button as={Link} to="/book" variant="info" size="lg" className="mr-2 mb-2">Book an appointment</Button>
+          <Button as={Link} to="/services" variant="outline-light" size="lg" className="mb-2">View services</Button>
         </Container>
       </section>
 

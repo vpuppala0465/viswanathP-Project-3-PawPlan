@@ -11,6 +11,8 @@ app.use('/api/auth', require('./app/routes/auth.router.js'));
 app.use('/api/services', require('./app/routes/service.router.js'));
 app.use('/api/locations', require('./app/routes/location.router.js'));
 app.use('/api/pets', require('./app/routes/pet.router.js'));
+app.use('/api/groomers', require('./app/routes/groomer.router.js'));
+app.use('/api/bookings', require('./app/routes/booking.router.js'));
 
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found' });

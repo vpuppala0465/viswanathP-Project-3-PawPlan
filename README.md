@@ -13,7 +13,7 @@ An online booking app for Happy Tails Pet Spa, built for WEB803 Project 3 (Task 
 - [x] Phase 1: project setup, services and locations API, home, services and locations pages
 - [x] Phase 2: customer sign up and log in (JWT, bcrypt)
 - [x] Phase 3: pet profiles
-- [ ] Phase 4: online booking with open time slots
+- [x] Phase 4: online booking with open time slots, my bookings and cancel
 - [ ] Phase 5: staff dashboard
 - [ ] Phase 6: email confirmations and deployment
 
@@ -60,3 +60,16 @@ The API runs on http://localhost:8082 and the React app proxies `/api` to it.
 | DELETE | `/api/pets/:id` | Delete a pet |
 | POST | `/api/pets/:id/vaccines` | Add a vaccine record |
 | DELETE | `/api/pets/:id/vaccines/:vaccineId` | Remove a vaccine record |
+| GET | `/api/groomers` | List groomers (optional `?location=<id>`) |
+| GET | `/api/bookings/availability` | Open time slots for `?service=<id>&location=<id>&groomer=<id or any>&date=YYYY-MM-DD` |
+| GET | `/api/bookings` | List the logged-in customer's bookings |
+| POST | `/api/bookings` | Book a slot: `service`, `pet`, `location`, `groomer`, `date`, `time`, `notes` |
+| PUT | `/api/bookings/:id/cancel` | Cancel an upcoming booking |
+
+## How booking works
+
+- Each location has opening hours per weekday; closed days are grayed out in the calendar.
+- Slots start every 30 minutes and must fit the service length before closing time. Customers can book from 1 hour to 60 days ahead.
+- Grooming books a groomer. A slot is open only if the chosen groomer (or any groomer for "Any groomer") has no overlapping booking.
+- Daycare has no groomer; each location takes a set number of daycare dogs at a time.
+- The server checks the slot again when the booking is saved, so two customers cannot take the same time.

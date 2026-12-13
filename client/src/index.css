@@ -72,3 +72,98 @@ body {
   border: 2px dashed #dee2e6;
   border-radius: 0.5rem;
 }
+
+.booking-steps ol li {
+  font-size: 0.9rem;
+}
+
+.service-option {
+  border: 2px solid #dee2e6;
+  background: #fff;
+  cursor: pointer;
+}
+
+.service-option:hover {
+  border-color: #17a2b8;
+}
+
+.service-option.selected {
+  border-color: #17a2b8;
+  background: #e8f7fa;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.calendar-weekday {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #6c757d;
+  padding-bottom: 4px;
+}
+
+.calendar-day {
+  border: 1px solid #dee2e6;
+  background: #fff;
+  border-radius: 0.25rem;
+  padding: 0.5rem 0;
+}
+
+.calendar-day:hover:not(:disabled) {
+  border-color: #17a2b8;
+}
+
+.calendar-day:disabled {
+  background: #f1f3f5;
+  color: #ced4da;
+  cursor: not-allowed;
+}
+
+.calendar-day.selected {
+  background: #17a2b8;
+  border-color: #17a2b8;
+  color: #fff;
+  font-weight: bold;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.time-slot {
+  border: 1px solid #17a2b8;
+  background: #fff;
+  color: #117a8b;
+  border-radius: 0.25rem;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+.time-slot:hover:not(:disabled) {
+  background: #e8f7fa;
+}
+
+.time-slot:disabled {
+  border-color: #dee2e6;
+  color: #adb5bd;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.time-slot.selected {
+  background: #17a2b8;
+  color: #fff;
+}
+
+.booking-summary {
+  position: sticky;
+  top: 5rem;
+}

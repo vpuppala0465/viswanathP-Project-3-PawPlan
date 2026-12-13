@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Container, Card, Form, Button, Alert } from 'react-bootstrap';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext';
 import { errorMessage } from '../api';
 
@@ -9,6 +9,7 @@ const emptyForm = { name: '', email: '', phone: '', password: '', confirm: '' };
 function Signup() {
   const { signup } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -25,7 +26,7 @@ function Signup() {
     setError(null);
     const { confirm, ...details } = form;
     signup(details)
-      .then(() => navigate('/pets', { replace: true }))
+      .then(() => navigate(location.state?.from || '/pets', { replace: true }))
       .catch((err) => {
         setError(errorMessage(err));
         setSubmitting(false);

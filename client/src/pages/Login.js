@@ -45,7 +45,7 @@ function Login() {
             </Button>
           </Form>
           <p className="text-center text-muted mt-3 mb-0">
-            New to PawPlan? <Link to="/signup">Create an account</Link>
+            New to PawPlan? <Link to="/signup" state={location.state}>Create an account</Link>
           </p>
         </Card.Body>
       </Card>

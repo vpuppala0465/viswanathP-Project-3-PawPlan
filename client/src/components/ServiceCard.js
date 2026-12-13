@@ -1,4 +1,5 @@
-import { Card, Badge } from 'react-bootstrap';
+import { Card, Badge, Button } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 
@@ -28,6 +29,7 @@ function ServiceCard({ service }) {
             {formatDuration(service.durationMinutes)}
           </small>
         </div>
+        <Button as={Link} to={`/book?service=${service._id}`} variant="info" block className="mt-3">Book</Button>
       </Card.Body>
     </Card>
   );

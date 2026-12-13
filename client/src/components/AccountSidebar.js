@@ -22,6 +22,7 @@ function AccountSidebar() {
       </div>
       <ListGroup variant="flush">
         <ListGroup.Item action as={NavLink} to="/pets">My pets</ListGroup.Item>
+        <ListGroup.Item action as={NavLink} to="/bookings">My bookings</ListGroup.Item>
         <ListGroup.Item action onClick={handleLogout}>Log out</ListGroup.Item>
       </ListGroup>
     </div>

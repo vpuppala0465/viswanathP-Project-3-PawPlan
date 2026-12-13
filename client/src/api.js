@@ -40,3 +40,15 @@ export const addVaccine = (petId, vaccine) =>
 
 export const removeVaccine = (petId, vaccineId) =>
   api.delete(`/pets/${petId}/vaccines/${vaccineId}`).then((res) => res.data);
+
+export const getGroomers = (location) =>
+  api.get('/groomers', { params: location ? { location } : {} }).then((res) => res.data);
+
+export const getAvailability = (params) =>
+  api.get('/bookings/availability', { params }).then((res) => res.data);
+
+export const createBooking = (booking) => api.post('/bookings', booking).then((res) => res.data);
+
+export const getMyBookings = () => api.get('/bookings').then((res) => res.data);
+
+export const cancelBooking = (id) => api.put(`/bookings/${id}/cancel`).then((res) => res.data);
