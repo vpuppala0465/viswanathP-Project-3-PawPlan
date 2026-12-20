@@ -167,3 +167,98 @@ body {
   position: sticky;
   top: 5rem;
 }
+
+.staff-nav .nav-link.active {
+  background: #343a40;
+}
+
+.staff-nav .nav-link {
+  color: #343a40;
+}
+
+.stat-card {
+  border: 0;
+}
+
+.schedule-scroll {
+  overflow-x: auto;
+}
+
+.schedule-grid {
+  display: grid;
+  position: relative;
+}
+
+.schedule-head {
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem 0.5rem;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.schedule-time {
+  font-size: 0.75rem;
+  color: #6c757d;
+  padding-right: 0.5rem;
+  text-align: right;
+  transform: translateY(-0.5rem);
+}
+
+.schedule-cell {
+  border-left: 1px solid #e9ecef;
+  border-top: 1px dashed #f1f3f5;
+}
+
+.schedule-cell.hour {
+  border-top: 1px solid #dee2e6;
+}
+
+.schedule-booking {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 2px 4px;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  overflow: hidden;
+  border: 0;
+  border-left: 4px solid #17a2b8;
+  border-radius: 0.25rem;
+  background: #e8f7fa;
+  color: #0c5460;
+}
+
+.schedule-booking.status-checked-in {
+  border-left-color: #007bff;
+  background: #e7f1ff;
+  color: #004085;
+}
+
+.schedule-booking.status-completed {
+  border-left-color: #28a745;
+  background: #eaf6ec;
+  color: #155724;
+}
+
+.schedule-booking.selected {
+  box-shadow: 0 0 0 2px #343a40;
+}
+
+.booking-details-wrap {
+  position: sticky;
+  top: 5rem;
+}
+
+.booking-details-photo {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.care-notes {
+  background: #fff8e1;
+  border-left: 3px solid #ffc107;
+}

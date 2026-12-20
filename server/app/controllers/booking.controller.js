@@ -82,6 +82,15 @@ exports.create = async (req, res) => {
         const start = new Date(day);
         start.setHours(h, m, 0, 0);
         const end = new Date(start.getTime() + service.durationMinutes * 60000);
+        const petBusy = await Booking.exists({
+            pet: pet._id,
+            status: { $ne: 'cancelled' },
+            start: { $lt: end },
+            end: { $gt: start }
+        });
+        if (petBusy) {
+            return res.status(409).json({ message: `${pet.name} already has an appointment at that time` });
+        }
 
         const booking = await Booking.create({
             customer: req.user._id,

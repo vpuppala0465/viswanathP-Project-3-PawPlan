@@ -13,6 +13,7 @@ app.use('/api/locations', require('./app/routes/location.router.js'));
 app.use('/api/pets', require('./app/routes/pet.router.js'));
 app.use('/api/groomers', require('./app/routes/groomer.router.js'));
 app.use('/api/bookings', require('./app/routes/booking.router.js'));
+app.use('/api/staff', require('./app/routes/staff.router.js'));
 
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found' });

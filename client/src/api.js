@@ -52,3 +52,15 @@ export const createBooking = (booking) => api.post('/bookings', booking).then((r
 export const getMyBookings = () => api.get('/bookings').then((res) => res.data);
 
 export const cancelBooking = (id) => api.put(`/bookings/${id}/cancel`).then((res) => res.data);
+
+export const getSchedule = (location, date) =>
+  api.get('/staff/schedule', { params: { location, date } }).then((res) => res.data);
+
+export const updateBookingStatus = (id, status) =>
+  api.put(`/staff/bookings/${id}/status`, { status }).then((res) => res.data);
+
+export const createService = (service) => api.post('/services', service).then((res) => res.data);
+
+export const updateService = (id, service) => api.put(`/services/${id}`, service).then((res) => res.data);
+
+export const deleteService = (id) => api.delete(`/services/${id}`).then((res) => res.data);

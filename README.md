@@ -14,7 +14,7 @@ An online booking app for Happy Tails Pet Spa, built for WEB803 Project 3 (Task 
 - [x] Phase 2: customer sign up and log in (JWT, bcrypt)
 - [x] Phase 3: pet profiles
 - [x] Phase 4: online booking with open time slots, my bookings and cancel
-- [ ] Phase 5: staff dashboard
+- [x] Phase 5: staff dashboard (daily schedule by groomer, check-in, pet details, manage services)
 - [ ] Phase 6: email confirmations and deployment
 
 ## Run locally
@@ -65,6 +65,8 @@ The API runs on http://localhost:8082 and the React app proxies `/api` to it.
 | GET | `/api/bookings` | List the logged-in customer's bookings |
 | POST | `/api/bookings` | Book a slot: `service`, `pet`, `location`, `groomer`, `date`, `time`, `notes` |
 | PUT | `/api/bookings/:id/cancel` | Cancel an upcoming booking |
+| GET | `/api/staff/schedule` | Day schedule, groomers and counts for `?location=<id>&date=YYYY-MM-DD` (staff only) |
+| PUT | `/api/staff/bookings/:id/status` | Set `status` to `checked-in`, `completed`, `cancelled` or back to `booked` (staff only) |
 
 ## How booking works
 
@@ -73,3 +75,13 @@ The API runs on http://localhost:8082 and the React app proxies `/api` to it.
 - Grooming books a groomer. A slot is open only if the chosen groomer (or any groomer for "Any groomer") has no overlapping booking.
 - Daycare has no groomer; each location takes a set number of daycare dogs at a time.
 - The server checks the slot again when the booking is saved, so two customers cannot take the same time.
+- A pet cannot have two appointments that overlap.
+
+## Staff dashboard
+
+`npm run seed` also creates a staff account from `STAFF_EMAIL` and `STAFF_PASSWORD` in `server/.env` (see `.env.example`). Staff who log in go to `/staff`:
+
+- Pick a location and day to see the grooming schedule by groomer, the daycare list and cancellations.
+- Counts for appointments, checked in, open groomer slots and cancellations.
+- Click a booking to see the pet, care notes, vaccines (expired ones in red) and owner contact, then check in, complete, cancel or restore it.
+- `/staff/services` adds, edits and deletes services.

@@ -107,4 +107,4 @@ async function buildSlots({ service, location, groomerId, day, excludeBookingId 
     return { open: true, slots };
 }
 
-module.exports = { parseDate, toMinutes, buildSlots, hoursFor, isBookableDay, MAX_DAYS_AHEAD };
+module.exports = { parseDate, toMinutes, toTime, atMinutes, overlaps, buildSlots, hoursFor, isBookableDay, MAX_DAYS_AHEAD, SLOT_MINUTES };

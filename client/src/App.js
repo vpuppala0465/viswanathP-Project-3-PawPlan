@@ -9,6 +9,8 @@ import Signup from './pages/Signup';
 import MyPets from './pages/MyPets';
 import Book from './pages/Book';
 import MyBookings from './pages/MyBookings';
+import StaffDashboard from './pages/StaffDashboard';
+import StaffServices from './pages/StaffServices';
 import RequireAuth from './components/RequireAuth';
 import NotFound from './pages/NotFound';
 
@@ -26,6 +28,8 @@ function App() {
           <Route path="/pets" element={<RequireAuth><MyPets /></RequireAuth>} />
           <Route path="/book" element={<RequireAuth><Book /></RequireAuth>} />
           <Route path="/bookings" element={<RequireAuth><MyBookings /></RequireAuth>} />
+          <Route path="/staff" element={<RequireAuth staff><StaffDashboard /></RequireAuth>} />
+          <Route path="/staff/services" element={<RequireAuth staff><StaffServices /></RequireAuth>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
