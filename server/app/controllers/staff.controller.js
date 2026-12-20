@@ -3,6 +3,7 @@ const Booking = require('../models/booking.model.js');
 const Location = require('../models/location.model.js');
 const Groomer = require('../models/groomer.model.js');
 const { parseDate, toTime, atMinutes, overlaps, hoursFor, SLOT_MINUTES } = require('../utils/schedule.js');
+const mailer = require('../utils/mailer.js');
 
 const isId = (value) => mongoose.isValidObjectId(value);
 
@@ -113,8 +114,15 @@ exports.updateStatus = async (req, res) => {
         }
         booking.status = status;
         booking.cancelledAt = status === 'cancelled' ? new Date() : undefined;
+        if (status === 'booked') {
+            booking.reminderSentAt = undefined;
+        }
         await booking.save();
-        res.json(await populateStaffBooking(Booking.findById(booking._id)));
+        const updated = await populateStaffBooking(Booking.findById(booking._id));
+        if (status === 'cancelled') {
+            mailer.sendCancellation(updated);
+        }
+        res.json(updated);
     } catch (err) {
         res.status(400).json({ message: err.message });
     }

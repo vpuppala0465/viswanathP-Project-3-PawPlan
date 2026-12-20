@@ -4,6 +4,7 @@ const Service = require('../models/service.model.js');
 const Location = require('../models/location.model.js');
 const Pet = require('../models/pet.model.js');
 const { parseDate, buildSlots } = require('../utils/schedule.js');
+const mailer = require('../utils/mailer.js');
 
 const isId = (value) => mongoose.isValidObjectId(value);
 
@@ -12,6 +13,8 @@ const populateBooking = (query) => query
     .populate('service', 'name category price durationMinutes image')
     .populate('location', 'name address city phone')
     .populate('groomer', 'name');
+
+const withCustomer = (query) => populateBooking(query).populate('customer', 'name email');
 
 async function loadServiceAndLocation(serviceId, locationId) {
     if (!isId(serviceId) || !isId(locationId)) {
@@ -103,7 +106,9 @@ exports.create = async (req, res) => {
             price: service.price,
             notes
         });
-        res.status(201).json(await populateBooking(Booking.findById(booking._id)));
+        const saved = await withCustomer(Booking.findById(booking._id));
+        mailer.sendConfirmation(saved);
+        res.status(201).json(saved);
     } catch (err) {
         res.status(400).json({ message: err.message });
     }
@@ -136,7 +141,9 @@ exports.cancel = async (req, res) => {
         booking.status = 'cancelled';
         booking.cancelledAt = new Date();
         await booking.save();
-        res.json(await populateBooking(Booking.findById(booking._id)));
+        const updated = await withCustomer(Booking.findById(booking._id));
+        mailer.sendCancellation(updated);
+        res.json(updated);
     } catch (err) {
         res.status(400).json({ message: err.message });
     }

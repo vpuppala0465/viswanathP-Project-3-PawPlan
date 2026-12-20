@@ -107,7 +107,7 @@ function MyBookings() {
 
           {notice && (
             <Alert variant="success" dismissible onClose={() => setNotice(null)}>
-              You're booked! {notice.pet?.name}'s {notice.service?.name} is on {formatDateTime(notice.start)} at {notice.location?.name}.
+              You're booked! {notice.pet?.name}'s {notice.service?.name} is on {formatDateTime(notice.start)} at {notice.location?.name}. A confirmation email is on its way.
             </Alert>
           )}
           {error && <Alert variant="danger" dismissible onClose={() => setError(null)}>{error}</Alert>}

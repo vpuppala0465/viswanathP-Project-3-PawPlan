@@ -5,7 +5,7 @@ An online booking app for Happy Tails Pet Spa, built for WEB803 Project 3 (Task 
 ## Stack
 
 - **Client:** React 18, React Router 6, React-Bootstrap with Bootstrap 4, Axios, Font Awesome
-- **Server:** Node.js, Express, Mongoose
+- **Server:** Node.js, Express, Mongoose, Nodemailer
 - **Database:** MongoDB
 
 ## Progress
@@ -15,7 +15,7 @@ An online booking app for Happy Tails Pet Spa, built for WEB803 Project 3 (Task 
 - [x] Phase 3: pet profiles
 - [x] Phase 4: online booking with open time slots, my bookings and cancel
 - [x] Phase 5: staff dashboard (daily schedule by groomer, check-in, pet details, manage services)
-- [ ] Phase 6: email confirmations and deployment
+- [x] Phase 6: confirmation, cancellation and reminder emails, and production setup for Render
 
 ## Run locally
 
@@ -85,3 +85,30 @@ The API runs on http://localhost:8082 and the React app proxies `/api` to it.
 - Counts for appointments, checked in, open groomer slots and cancellations.
 - Click a booking to see the pet, care notes, vaccines (expired ones in red) and owner contact, then check in, complete, cancel or restore it.
 - `/staff/services` adds, edits and deletes services.
+
+## Emails
+
+The server emails the customer with Nodemailer:
+
+- a confirmation when a booking is made,
+- a notice when the customer or staff cancel it,
+- a reminder about 24 hours before the visit (checked every 15 minutes; set `REMINDERS=off` to stop it).
+
+Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` in `server/.env` to send real mail (for example a Gmail app password, SendGrid or Mailtrap). With no `SMTP_HOST`, emails are not sent; the server logs each one to the console instead, so the app still works locally.
+
+## Deploy (Render + MongoDB Atlas)
+
+In production the Express server also serves the built React app, so the whole site runs as one Render web service with an https address.
+
+1. Create a free MongoDB Atlas cluster, add a database user, allow access from anywhere (`0.0.0.0/0`) and copy the connection string.
+2. Load the services, locations, groomers and staff account into Atlas from your computer:
+
+   ```bash
+   cd server
+   DATABASE="<atlas connection string>" npm run seed
+   ```
+
+3. On Render, choose **New > Blueprint**, pick this GitHub repo and Render reads `render.yaml`. Enter `DATABASE` (and the `SMTP_*` values if you want real email) when asked.
+4. Render runs `npm run build` (installs both apps and builds the client) and `npm start`. The site is live at `https://<service-name>.onrender.com`.
+
+`TZ` is set to `America/Los_Angeles` in `render.yaml` because booking times are worked out in the server's local time and the spa is in California.

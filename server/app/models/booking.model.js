@@ -11,7 +11,8 @@ const bookingSchema = new mongoose.Schema({
     price: { type: Number, required: true, min: 0 },
     notes: { type: String, trim: true, maxlength: 500 },
     status: { type: String, enum: ['booked', 'checked-in', 'completed', 'cancelled'], default: 'booked' },
-    cancelledAt: Date
+    cancelledAt: Date,
+    reminderSentAt: Date
 }, { timestamps: true });
 
 bookingSchema.index({ location: 1, start: 1 });

@@ -97,7 +97,7 @@ function ScheduleGrid({ schedule, selectedId, onSelect }) {
               style={{ gridColumn: column + 2, gridRow: `${startRow + 2} / span ${span}` }}
               onClick={() => onSelect(booking._id)}
             >
-              <strong>{booking.pet?.name}</strong> · {booking.service?.name}
+              <span><strong>{booking.pet?.name}</strong> · {booking.service?.name}</span>
               <small className="d-block">
                 {formatTime(timeOf(minutesOf(booking.start)))} · {booking.customer?.name}
               </small>
